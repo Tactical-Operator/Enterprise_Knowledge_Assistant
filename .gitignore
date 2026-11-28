@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+application-local.properties
+application-secret.properties
+
+# Backend (Java / Maven)
+backend/target/
+backend/*.log
+backend/app.log
+backend/HELP.md
+*.class
+*.jar
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+
+# Logs
+*.log
+
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
