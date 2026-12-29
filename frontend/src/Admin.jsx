@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { listDocuments, uploadDocument } from "./api";
+import { listDocuments, uploadDocument, deleteDocument } from "./api";
 
 const DOMAINS = ["HR", "FINANCE", "TECHNICAL"];
 
@@ -9,6 +9,7 @@ export default function Admin({ session, onSessionExpired }) {
   const [file, setFile] = useState(null);
   const [fileInputKey, setFileInputKey] = useState(0);
   const [uploading, setUploading] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
   const [message, setMessage] = useState(null); // { type: "ok" | "error", text }
 
   async function refresh() {
@@ -41,7 +42,7 @@ export default function Admin({ session, onSessionExpired }) {
         text: `Uploaded "${saved.fileName}" to ${saved.domain} (${saved.chunkCount} chunks).`,
       });
       setFile(null);
-      setFileInputKey((k) => k + 1); // clears the file picker
+      setFileInputKey((k) => k + 1);
       await refresh();
     } catch (err) {
       if (err.code === 401) {
@@ -51,6 +52,29 @@ export default function Admin({ session, onSessionExpired }) {
       setMessage({ type: "error", text: err.message });
     } finally {
       setUploading(false);
+    }
+  }
+
+  async function handleDelete(doc) {
+    const ok = window.confirm(
+      `Delete "${doc.fileName}"? The assistant will no longer answer from it.`
+    );
+    if (!ok) return;
+
+    setMessage(null);
+    setDeletingId(doc.id);
+    try {
+      await deleteDocument(session.token, doc.id);
+      setMessage({ type: "ok", text: `Deleted "${doc.fileName}".` });
+      await refresh();
+    } catch (err) {
+      if (err.code === 401) {
+        onSessionExpired();
+        return;
+      }
+      setMessage({ type: "error", text: err.message });
+    } finally {
+      setDeletingId(null);
     }
   }
 
@@ -122,6 +146,7 @@ export default function Admin({ session, onSessionExpired }) {
                 <th>Chunks</th>
                 <th>Uploaded by</th>
                 <th>Uploaded at</th>
+                <th></th>
               </tr>
             </thead>
             <tbody>
@@ -134,6 +159,15 @@ export default function Admin({ session, onSessionExpired }) {
                   <td>{d.chunkCount}</td>
                   <td>{d.uploadedBy}</td>
                   <td>{new Date(d.uploadedAt).toLocaleString()}</td>
+                  <td>
+                    <button
+                      className="danger"
+                      onClick={() => handleDelete(d)}
+                      disabled={deletingId === d.id}
+                    >
+                      {deletingId === d.id ? "Deleting..." : "Delete"}
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>

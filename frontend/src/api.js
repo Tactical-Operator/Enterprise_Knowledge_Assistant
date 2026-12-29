@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:8002";
+const BASE_URL = `http://${window.location.hostname}:8002`;
 
 export function getSession() {
   try {
@@ -108,4 +108,26 @@ export async function uploadDocument(token, file, domain) {
     throw new Error("Upload failed. Please try again.");
   }
   return res.json();
+}
+
+export async function deleteDocument(token, id) {
+  const res = await fetch(`${BASE_URL}/api/admin/documents/${id}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (res.status === 401) {
+    const err = new Error("Your session expired. Please sign in again.");
+    err.code = 401;
+    throw err;
+  }
+  if (res.status === 403) {
+    throw new Error("Only admins can delete documents.");
+  }
+  if (res.status === 404) {
+    throw new Error("That document no longer exists.");
+  }
+  if (!res.ok) {
+    throw new Error("Could not delete the document. Please try again.");
+  }
 }

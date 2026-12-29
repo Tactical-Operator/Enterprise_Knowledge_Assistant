@@ -4,6 +4,7 @@ import com.enterprise.knowledge_assistant.domain.AppUser;
 import com.enterprise.knowledge_assistant.domain.DocumentRecord;
 import com.enterprise.knowledge_assistant.domain.KnowledgeDomain;
 import com.enterprise.knowledge_assistant.repository.DocumentRepository;
+import com.enterprise.knowledge_assistant.service.DocumentService;
 import com.enterprise.knowledge_assistant.service.IngestionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -21,6 +22,7 @@ import java.util.Map;
 public class AdminDocumentController {
 
     private final IngestionService ingestionService;
+    private final DocumentService documentService;
     private final DocumentRepository documentRepository;
 
     @PostMapping(consumes = "multipart/form-data")
@@ -38,5 +40,13 @@ public class AdminDocumentController {
     @GetMapping
     public List<DocumentRecord> list() {
         return documentRepository.findAll();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> delete(@PathVariable Long id) {
+        if (!documentService.delete(id)) {
+            return ResponseEntity.status(404).body(Map.of("error", "Document not found"));
+        }
+        return ResponseEntity.noContent().build();
     }
 }

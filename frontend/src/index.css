@@ -311,3 +311,15 @@ th {
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
+
+button.danger {
+  background: #fee2e2;
+  color: #991b1b;
+  margin-top: 0;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+button.danger:hover:not(:disabled) {
+  background: #fecaca;
+}
