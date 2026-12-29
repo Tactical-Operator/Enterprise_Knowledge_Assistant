@@ -178,6 +178,7 @@ button.tab.active {
 .bubble.assistant {
   align-self: flex-start;
   background: #f3f4f6;
+  white-space: normal;
 }
 
 .bubble.error-bubble {
@@ -214,7 +215,8 @@ button.tab.active {
   padding: 1px 8px;
   border-radius: 999px;
   font-size: 0.75rem;
-  margin: 0 8px;
+  margin: 0 8px 0 0;
+  display: inline-block;
 }
 
 .muted-small {
@@ -236,7 +238,41 @@ button.tab.active {
   margin-top: 0;
 }
 
-/* ---------- Admin ---------- */
+.push-right {
+  margin-left: auto;
+}
+
+/* ---------- Markdown answers ---------- */
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown p {
+  margin: 0 0 8px;
+}
+
+.markdown ul,
+.markdown ol {
+  margin: 4px 0 8px;
+  padding-left: 22px;
+}
+
+.markdown li {
+  margin-bottom: 2px;
+}
+
+.markdown code {
+  background: #e5e7eb;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* ---------- Admin panels ---------- */
 .panel {
   background: #fff;
   border-radius: 12px;
@@ -261,6 +297,10 @@ button.tab.active {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.field.wide {
+  flex-basis: 100%;
 }
 
 .field select {
@@ -322,4 +362,96 @@ button.danger {
 
 button.danger:hover:not(:disabled) {
   background: #fecaca;
+}
+
+/* ---------- User management ---------- */
+input[type="checkbox"] {
+  padding: 0;
+  width: auto;
+  accent-color: #2563eb;
+}
+
+.checks {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+  font-size: 0.95rem;
+  margin-top: 0;
+}
+
+.check-item input {
+  margin: 0;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.form-actions button {
+  margin-top: 0;
+}
+
+.row-actions {
+  display: flex;
+  gap: 6px;
+}
+
+button.small {
+  margin-top: 0;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 14px 0 6px;
+  flex-wrap: wrap;
+}
+
+.search-row input {
+  flex: 1;
+  min-width: 220px;
+}
+
+td a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+td a:hover {
+  text-decoration: underline;
+}
+
+.subpanel {
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 14px 0;
+}
+
+.subpanel h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+textarea {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  width: 100%;
+  resize: vertical;
 }

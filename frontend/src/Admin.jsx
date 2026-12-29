@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { listDocuments, uploadDocument, deleteDocument } from "./api";
 
-const DOMAINS = ["HR", "FINANCE", "TECHNICAL"];
+const DOMAINS = ["GENERAL","HR", "FINANCE", "TECHNICAL"];
 
 export default function Admin({ session, onSessionExpired }) {
   const [documents, setDocuments] = useState([]);

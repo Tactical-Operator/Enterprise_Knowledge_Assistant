@@ -2,10 +2,20 @@ import { useEffect, useState } from "react";
 import Login from "./Login";
 import Chat from "./Chat";
 import Admin from "./Admin";
+import Users from "./Users";
+import Directory from "./Directory";
 import { getSession, clearSession } from "./api";
 
+const LABELS = {
+  chat: "Chat",
+  directory: "Directory",
+  documents: "Documents",
+  users: "Users",
+};
+
 function tabFromHash() {
-  return window.location.hash === "#admin" ? "admin" : "chat";
+  const t = window.location.hash.replace("#", "");
+  return Object.keys(LABELS).includes(t) ? t : "chat";
 }
 
 export default function App() {
@@ -21,14 +31,13 @@ export default function App() {
 
   function changeTab(next) {
     setTab(next);
-    window.location.hash = next; // "#chat" or "#admin"
+    window.location.hash = next;
   }
 
   function handleLogout() {
     clearSession();
     setSession(null);
     setTab("chat");
-    // Remove the hash so the next person to sign in starts on Chat
     window.history.replaceState(null, "", window.location.pathname);
   }
 
@@ -37,6 +46,10 @@ export default function App() {
   }
 
   const isAdmin = session.role === "ADMIN";
+  const allowedTabs = isAdmin
+    ? ["chat", "directory", "documents", "users"]
+    : ["chat", "directory"];
+  const current = allowedTabs.includes(tab) ? tab : "chat";
 
   return (
     <div className="page">
@@ -52,28 +65,30 @@ export default function App() {
         </div>
       </header>
 
-      {isAdmin && (
-        <nav className="tabs">
+      <nav className="tabs">
+        {allowedTabs.map((t) => (
           <button
-            className={tab === "chat" ? "tab active" : "tab"}
-            onClick={() => changeTab("chat")}
+            key={t}
+            className={current === t ? "tab active" : "tab"}
+            onClick={() => changeTab(t)}
           >
-            Chat
+            {LABELS[t]}
           </button>
-          <button
-            className={tab === "admin" ? "tab active" : "tab"}
-            onClick={() => changeTab("admin")}
-          >
-            Admin
-          </button>
-        </nav>
-      )}
+        ))}
+      </nav>
 
       <main className="main">
-        {tab === "admin" && isAdmin ? (
-          <Admin session={session} onSessionExpired={handleLogout} />
-        ) : (
+        {current === "chat" && (
           <Chat session={session} onSessionExpired={handleLogout} />
+        )}
+        {current === "directory" && (
+          <Directory session={session} onSessionExpired={handleLogout} />
+        )}
+        {current === "documents" && (
+          <Admin session={session} onSessionExpired={handleLogout} />
+        )}
+        {current === "users" && (
+          <Users session={session} onSessionExpired={handleLogout} />
         )}
       </main>
     </div>
